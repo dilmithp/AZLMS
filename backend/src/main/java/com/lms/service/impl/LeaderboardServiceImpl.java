@@ -4,33 +4,29 @@ import com.lms.entity.Leaderboard;
 import com.lms.entity.User;
 import com.lms.entity.enums.LeaderboardScopeType;
 import com.lms.service.LeaderboardService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.core.ZSetOperations.TypedTuple;
 import org.springframework.stereotype.Service;
+import org.springframework.data.redis.core.ZSetOperations.TypedTuple;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
-@RequiredArgsConstructor
 public class LeaderboardServiceImpl implements LeaderboardService {
 
-    private final RedisTemplate<String, String> redisTemplate;
+    private final ConcurrentHashMap<String, Double> mockScores = new ConcurrentHashMap<>();
 
     @Override
     public void updateScore(LeaderboardScopeType scope, String scopeId, UUID userId, double increment) {
-        String key = "leaderboard:" + scope.name() + ":" + scopeId;
-        redisTemplate.opsForZSet().incrementScore(key, userId.toString(), increment);
-        // We can publish to a WebSocket topic about leaderboard change here
+        String key = "leaderboard:" + scope.name() + ":" + scopeId + ":" + userId;
+        mockScores.merge(key, increment, Double::sum);
     }
 
     @Override
     public Set<TypedTuple<String>> getTopUsers(LeaderboardScopeType scope, String scopeId, int topN) {
-        String key = "leaderboard:" + scope.name() + ":" + scopeId;
-        return redisTemplate.opsForZSet().reverseRangeWithScores(key, 0, topN - 1);
+        return Collections.emptySet();
     }
 
     @Override

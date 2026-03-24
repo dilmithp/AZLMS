@@ -20,6 +20,7 @@ public class CertificateServiceImpl implements CertificateService {
     private final CertificateRepository certificateRepository;
 
     @Override
+    @org.springframework.scheduling.annotation.Async
     public Certificate generateCertificate(UUID userId, UUID courseId) {
         log.info("Generating certificate for user {} and course {}", userId, courseId);
         // Skeleton impl: generating PDF with iText, uploading to S3

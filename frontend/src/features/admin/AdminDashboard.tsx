@@ -27,6 +27,7 @@ const EMPTY_FORM = {
   difficulty: 'BEGINNER',
   durationMinutes: 60,
   thumbnailUrl: '',
+  youtubeUrl: '',
   status: 'DRAFT',
 }
 
@@ -67,6 +68,7 @@ export function AdminDashboard() {
       difficulty: course.difficulty || 'BEGINNER',
       durationMinutes: course.durationMinutes || 60,
       thumbnailUrl: course.thumbnailUrl || '',
+      youtubeUrl: course.youtubeUrl || '',
       status: course.status || 'DRAFT',
     })
     setShowModal(true)
@@ -308,6 +310,16 @@ export function AdminDashboard() {
                   className="w-full border border-border rounded-xl px-3 py-2.5 text-sm bg-background focus:ring-2 focus:ring-primary outline-none"
                   placeholder="https://..."
                 />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold mb-1 text-tableau-blue">YouTube Video URL (for playback) *</label>
+                <input
+                  value={formData.youtubeUrl}
+                  onChange={e => setFormData({ ...formData, youtubeUrl: e.target.value })}
+                  className="w-full border-2 border-tableau-blue/30 rounded-xl px-3 py-2.5 text-sm bg-background focus:ring-2 focus:ring-tableau-blue outline-none"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                />
+                <p className="text-[10px] text-muted-foreground mt-1">Providing this will automatically create the first lesson for this course.</p>
               </div>
               <div>
                 <label className="block text-sm font-semibold mb-1">Status</label>

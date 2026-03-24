@@ -58,4 +58,7 @@ public class Course {
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;
+    
+    @Transient
+    private String youtubeUrl;
 }

@@ -32,6 +32,7 @@ public class GamificationController {
 
     @GetMapping("/leaderboard")
     @Operation(summary = "Get global or scoped leaderboard")
+    @org.springframework.cache.annotation.Cacheable(value = "leaderboard", key = "#scope + '_' + #period + '_' + #page")
     public ResponseEntity<List<Leaderboard>> getLeaderboard(
             @RequestParam(defaultValue = "GLOBAL") String scope,
             @RequestParam(defaultValue = "ALL_TIME") String period,

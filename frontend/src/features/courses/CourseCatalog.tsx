@@ -1,27 +1,62 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { Search, Filter, Play, Star } from 'lucide-react'
+import { useInView } from 'react-intersection-observer'
 import { cn } from '@/utils/cn'
 
 import { useGetCoursesQuery } from '@/services/courseApi'
 
+const SkeletonCourseCard = () => (
+  <div className="bg-card rounded-xl border border-border overflow-hidden shadow-sm animate-pulse">
+    <div className="h-40 w-full bg-slate-800/50"></div>
+    <div className="p-4 space-y-3">
+      <div className="flex justify-between items-start mb-1">
+         <div className="h-3 w-16 bg-slate-800/50 rounded"></div>
+      </div>
+      <div className="h-5 w-full bg-slate-800/50 rounded"></div>
+      <div className="h-5 w-3/4 bg-slate-800/50 rounded"></div>
+      <div className="pt-3 border-t border-border flex justify-between items-center">
+        <div className="h-4 w-12 bg-slate-800/50 rounded"></div>
+        <div className="h-4 w-16 bg-slate-800/50 rounded"></div>
+      </div>
+    </div>
+  </div>
+)
+
 export function CourseCatalog() {
   const [filter, setFilter] = useState('All')
-  const { data: courses, isLoading } = useGetCoursesQuery({})
+  const [page, setPage] = useState(0)
+  const { ref, inView } = useInView()
+  
+  const { data: courses, isLoading, isFetching } = useGetCoursesQuery({ page, size: 8 })
+  const [allCourses, setAllCourses] = useState<any[]>([])
+  const [hasMore, setHasMore] = useState(true)
 
-  if (isLoading) {
-    return (
-      <AppShell>
-        <div className="flex items-center justify-center h-[60vh]">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-tableau-blue"></div>
-        </div>
-      </AppShell>
-    )
-  }
+  useEffect(() => {
+    if (courses) {
+      if (courses.length === 0) {
+        setHasMore(false)
+      } else {
+        setAllCourses(prev => {
+          const newCourses = courses.filter((c: any) => !prev.find(p => p.courseId === c.courseId))
+          if (newCourses.length === 0 && page > 0) {
+            setHasMore(false)
+          }
+          return [...prev, ...newCourses]
+        })
+      }
+    }
+  }, [courses, page])
+
+  useEffect(() => {
+    if (inView && !isFetching && hasMore && courses?.length > 0) {
+      setPage(p => p + 1)
+    }
+  }, [inView, isFetching, hasMore, courses])
 
   // Map backend courses to UI needs
-  const displayCourses = (courses || []).map((course: any) => ({
+  const displayCourses = allCourses.map((course: any) => ({
     id: course.courseId,
     title: course.title,
     category: course.difficulty || 'Basics', 
@@ -58,7 +93,9 @@ export function CourseCatalog() {
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredCourses.map((course: any) => (
+            {isLoading && allCourses.length === 0 ? (
+              Array.from({ length: 8 }).map((_, i) => <SkeletonCourseCard key={i} />)
+            ) : filteredCourses.map((course: any) => (
             <Link 
               key={course.id} 
               to={`/courses/${course.id}`} 
@@ -87,6 +124,10 @@ export function CourseCatalog() {
               </div>
             </Link>
           ))}
+          
+          {/* Intersection Observer target for Infinite Scroll */}
+          {isFetching && allCourses.length > 0 && Array.from({ length: 4 }).map((_, i) => <SkeletonCourseCard key={`fetch-${i}`} />)}
+          <div ref={ref} className="h-10 w-full col-span-full" />
         </div>
       </div>
     </AppShell>
