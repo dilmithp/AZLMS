@@ -1,0 +1,105 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% Custom Colors
+\definecolor{primary}{RGB}{0, 92, 169} % Tableau Blue
+\definecolor{secondary}{RGB}{92, 92, 92} 
+
+% Title Formatting
+\titleformat{\section}{\color{primary}\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\color{secondary}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\title{
+    \vspace{-2cm}
+    \color{primary}\textbf{InsurLMS: Platform Capabilities \& Architecture} \\
+    \large \color{secondary}Gamified Learning Management System for Insurance Professionals
+}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\vspace{-1.5cm}
+
+\section*{Executive Summary}
+InsurLMS is a state-of-the-art, gamified Learning Management System (LMS) specifically engineered for the insurance industry. The platform combines rigorous compliance training with engaging gamification mechanics, social learning features, and comprehensive administrative oversight to drive agent engagement, retention, and knowledge mastery.
+
+\section{System Architecture}
+The platform is built on a modern, decoupled microservices-ready architecture ensuring high scalability, enterprise-grade security, and rapid feature deployment.
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Backend Core:} Java 17, Spring Boot 3.2.x
+    \item \textbf{Data Persistence:} PostgreSQL with Spring Data JPA (Hibernate)
+    \item \textbf{Security:} Spring Security with stateless JWT (JSON Web Tokens) and Role-Based Access Control (RBAC)
+    \item \textbf{Frontend Application:} React 18, Vite, TypeScript
+    \item \textbf{State Management \& Data Fetching:} Redux Toolkit (RTK) and RTK Query
+    \item \textbf{Styling \& UI:} Tailwind CSS with responsive, accessible components
+\end{itemize}
+
+\section{Core Capability Modules}
+
+\subsection{1. Role-Based Access Control (RBAC)}
+The platform supports a robust hierarchical access model to govern data visibility and administrative capabilities:
+\begin{itemize}
+    \item \textbf{Super Admin / Admin:} Full system oversight, course authoring, user management, and global analytics.
+    \item \textbf{Trainer / Manager:} Team-level analytics, assignment of mandatory training, and performance tracking.
+    \item \textbf{Agent (Learner):} Access to assigned curriculum, gamification dashboard, and social feeds.
+\end{itemize}
+
+\subsection{2. Advanced Course Management}
+A comprehensive authoring and delivery engine for diverse educational content.
+\begin{itemize}
+    \item \textbf{Structured Curriculum:} Organize content via Programs $\rightarrow$ Courses $\rightarrow$ Modules $\rightarrow$ Lessons.
+    \item \textbf{Rich Media Support:} Natively supports embedded YouTube/Vimeo video playback, HTML5 interactives, and PDF documents.
+    \item \textbf{Dynamic Data Loading:} Fully paginated, filterable course catalogs allowing agents to easily discover and enroll in relevant courses.
+    \item \textbf{Admin Course Builder:} A modern UI for administrators to seamlessly Create, Edit, Delete, and Publish courses dynamically.
+\end{itemize}
+
+\subsection{3. Gamification Engine}
+Designed to intrinsically motivate agents through behavioral mechanics.
+\begin{itemize}
+    \item \textbf{Experience Points (XP):} Granular XP rewards for lesson completion, consecutive logins (Streak Days), and social participation.
+    \item \textbf{Tier Progression:} Automated advancement through ranks (e.g., Bronze, Silver, Gold, Platinum) based on cumulative XP thresholds.
+    \item \textbf{Achievement Badges:} Conditional unlocking of Skill Badges (e.g., "Law Master") and Milestone Badges (e.g., "100-Day Streak").
+    \item \textbf{Competitive Leaderboards:} Global and team-scoped leaderboards ranking users by XP earned over specific periods (Weekly, Monthly, All-Time).
+\end{itemize}
+
+\subsection{4. Social \& Collaborative Learning}
+Transforms isolated training into a community-driven experience.
+\begin{itemize}
+    \item \textbf{Course Discussions:} Threaded comments, likes, and shares directly tied to individual lessons.
+    \item \textbf{Global Social Feed:} A central hub displaying user achievements, automated system announcements (e.g., "John unlocked the Platinum tier"), and peer-generated posts.
+    \item \textbf{Peer Recognition:} Users can interact with feed items through likes and constructive comments, fostering an encouraging corporate culture.
+\end{itemize}
+
+\subsection{5. Compliance \& Analytics Hub}
+Ensures regulatory adherence while providing actionable insights to management.
+\begin{itemize}
+    \item \textbf{Mandatory Training Enforcement:} Hard deadlines and compliance status tracking for regulatory courses (e.g., AML, Ethics).
+    \item \textbf{Progress Analytics:} Dashboard widgets calculating overall completion rates, total hours learned, and platform adoption metrics.
+    \item \textbf{Audit Trails:} Strict tracking of course completion timestamps and certificate issuances (UUID-based).
+\end{itemize}
+
+\section{Technical Highlights \& Resilience}
+\begin{itemize}
+    \item \textbf{Optimized Payload Delivery:} Utilization of Jackson \texttt{@JsonIgnoreProperties} and lazy loading proxies to ensure efficient API network payloads without N+1 query overheads.
+    \item \textbf{Seamless UX/Routing:} Protected React Router implementations with `AppShell` layouts to eliminate page flickers and maintain application state across page reloads.
+    \item \textbf{Centralized API Management:} RTK Query enforces strict caching, automatic background refetching, and tag-invalidation strategies (e.g., completing a course automatically updates the dashboard XP and Leaderboards instantly).
+\end{itemize}
+
+\vspace{1cm}
+\begin{center}
+    \textit{Document auto-generated mapping the current deployment state of InsurLMS.}
+\end{center}
+
+\end{document}
